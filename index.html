@@ -1,0 +1,844 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Aexus Dev — Frontend Developer</title>
+        <script src="https://cdn.tailwindcss.com"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=Inter:wght@300;400;500;600&display=swap"
+            rel="stylesheet"
+        />
+        <link rel="stylesheet" href="style.css" />
+    </head>
+    <body class="antialiased selection:bg-white selection:text-black">
+        <canvas
+            id="particleCanvas"
+            style="
+                position: fixed;
+                top: 0;
+                left: 0;
+                width: 100%;
+                height: 100%;
+                z-index: 0;
+                pointer-events: none;
+            "
+        ></canvas>
+        <div id="pageContent" style="position: relative; z-index: 1">
+            <!-- Loading Screen -->
+            <div class="loader" id="loader">
+                <div class="loader-text">
+                    <span class="char">A</span>
+                    <span class="char">E</span>
+                    <span class="char">X</span>
+                    <span class="char">U</span>
+                    <span class="char">S</span>
+                    <span class="char">&nbsp;</span>
+                    <span class="char">D</span>
+                    <span class="char">E</span>
+                    <span class="char">V</span>
+                </div>
+                <div class="loader-bar">
+                    <div class="loader-progress" id="loaderProgress"></div>
+                </div>
+                <div class="loader-counter" id="loaderCounter">0%</div>
+            </div>
+            <!-- Scroll Progress -->
+            <div class="scroll-progress" id="scrollProgress"></div>
+            <!-- Page Transition Overlay -->
+            <div class="page-transition" id="pageTransition"></div>
+            <!-- Hover Image Reveal -->
+            <div class="hover-reveal" id="hoverReveal">
+                <img src="" alt="" id="hoverRevealImg" />
+            </div>
+            <!-- Grain Overlay -->
+            <div class="grain"></div>
+            <!-- Custom Cursor -->
+            <div class="cursor-dot"></div>
+            <div class="cursor-outline"></div>
+            <!-- Navigation -->
+            <nav
+                class="fixed top-0 left-0 w-full z-50 mix-blend-difference px-6 py-6 flex justify-between items-center transition-all duration-300"
+                id="navbar"
+            >
+                <a
+                    href="#"
+                    class="text-xl font-bold tracking-tighter display-font magnetic-btn"
+                    data-cursor="hover"
+                    >Aexus.</a
+                >
+                <div
+                    class="hidden md:flex gap-8 text-sm font-medium tracking-wide"
+                >
+                    <a
+                        href="#work"
+                        class="nav-link magnetic-btn"
+                        data-cursor="hover"
+                        >What I Do</a
+                    >
+                    <a
+                        href="#about"
+                        class="nav-link magnetic-btn"
+                        data-cursor="hover"
+                        >About</a
+                    >
+                    <a
+                        href="#contact"
+                        class="nav-link magnetic-btn"
+                        data-cursor="hover"
+                        >Contact</a
+                    >
+
+                    <a
+                        href="#FAVBANART"
+                        class="nav-link magnetic-btn"
+                        data-cursor="hover"
+                    >
+                        FAVBANDART
+                    </a>
+                </div>
+                <button
+                    id="menuBtn"
+                    class="md:hidden magnetic-btn"
+                    data-cursor="hover"
+                >
+                    <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                    >
+                        <line x1="3" y1="12" x2="21" y2="12"></line>
+                        <line x1="3" y1="6" x2="21" y2="6"></line>
+                        <line x1="3" y1="18" x2="21" y2="18"></line>
+                    </svg>
+                </button>
+            </nav>
+            <!-- Hero Section -->
+            <section
+                class="relative min-h-screen flex items-center justify-center px-6 overflow-hidden"
+                id="hero"
+            >
+                <div class="absolute inset-0 z-0 pointer-events-none">
+                    <div
+                        class="absolute top-1/4 left-1/4 w-96 h-96 bg-white/5 rounded-full blur-3xl animate-pulse parallax-slow"
+                    ></div>
+                    <div
+                        class="absolute bottom-1/4 right-1/4 w-64 h-64 bg-white/5 rounded-full blur-3xl animate-pulse delay-1000 parallax-fast"
+                    ></div>
+                </div>
+                <div class="relative z-10 max-w-6xl mx-auto text-center">
+                    <p
+                        class="text-sm md:text-base tracking-[0.3em] uppercase mb-6 opacity-60 reveal-text stagger-item"
+                    >
+                        Frontend Developer
+                    </p>
+                    <h1
+                        class="text-5xl md:text-7xl lg:text-9xl font-bold leading-none mb-8 display-font split-text"
+                        id="heroTitle"
+                    >
+                        <span class="block overflow-hidden">
+                            <span class="word"><span>Aexus</span></span>
+                        </span>
+                        <span
+                            class="block overflow-hidden text-transparent stroke-text"
+                            style="
+                                -webkit-text-stroke: 1px
+                                    rgba(250, 250, 250, 0.3);
+                            "
+                        >
+                            <span class="word"><span>Dev</span></span>
+                        </span>
+                    </h1>
+                    <p
+                        class="max-w-xl mx-auto text-lg md:text-xl text-gray-400 mb-12 leading-relaxed reveal-text stagger-item"
+                    >
+                        I build immersive web experiences that blend creative
+                        vision with technical excellence. Currently available
+                        for freelance projects.
+                    </p>
+                    <div
+                        class="flex flex-col sm:flex-row gap-4 justify-center items-center stagger-item"
+                    >
+                        <a
+                            href="#work"
+                            class="magnetic-btn px-8 py-4 bg-white text-black font-medium rounded-full hover:bg-gray-200 transition-all duration-300 glow-hover"
+                            data-cursor="hover"
+                        >
+                            What I Do
+                        </a>
+                        <a
+                            href="#contact"
+                            class="magnetic-btn px-8 py-4 border border-white/30 rounded-full hover:bg-white/10 transition-all duration-300"
+                            data-cursor="hover"
+                        >
+                            Get in Touch
+                        </a>
+                    </div>
+                </div>
+                <div
+                    class="absolute bottom-10 left-1/2 transform -translate-x-1/2 animate-bounce stagger-item"
+                >
+                    <svg
+                        width="24"
+                        height="24"
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        stroke-width="2"
+                        class="opacity-50"
+                    >
+                        <path d="M12 5v14M19 12l-7 7-7-7" />
+                    </svg>
+                </div>
+            </section>
+            <!-- Marquee Section -->
+            <div
+                class="py-12 border-y border-white/10 bg-white/5 backdrop-blur-sm stagger-item"
+            >
+                <div class="marquee-container">
+                    <div
+                        class="marquee-content text-4xl md:text-6xl font-bold display-font opacity-20"
+                    >
+                        PYTHON • JAVA • JAVASCRIPT • TAILWIND • C++ • FIGMA •
+                        PYTHON • JAVA • JAVASCRIPT • TAILWIND • C++ • FIGMA •
+                    </div>
+                </div>
+            </div>
+            <!-- Work Section -->
+            <section id="work" class="py-32 px-6">
+                <div class="max-w-7xl mx-auto">
+                    <div
+                        class="flex flex-col md:flex-row justify-between items-end mb-20 stagger-item"
+                    >
+                        <div>
+                            <p
+                                class="text-sm tracking-[0.3em] uppercase mb-4 opacity-60"
+                            >
+                                Experiences
+                            </p>
+                            <h2
+                                class="text-4xl md:text-6xl font-bold display-font"
+                            >
+                                What I Do
+                            </h2>
+                        </div>
+                        <div class="mt-6 md:mt-0">
+                            <span class="text-sm opacity-60">2025 — 2026</span>
+                        </div>
+                    </div>
+                    <div
+                        class="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-12"
+                    >
+                        <!-- Project 1 -->
+                        <div
+                            class="project-card group cursor-pointer"
+                            data-cursor="hover"
+                            data-image="images/trading.jpg"
+                        >
+                            <div
+                                class="relative overflow-hidden rounded-2xl mb-6 aspect-[4/3] bg-gray-900"
+                            >
+                                <img
+                                    src="images/trading.jpg"
+                                    alt="Project 1"
+                                    class="w-full h-full object-cover"
+                                />
+                                <div
+                                    class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center"
+                                >
+                                    <span
+                                        class="px-6 py-3 bg-white text-black rounded-full font-medium transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500"
+                                        >View Case Study</span
+                                    >
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3
+                                        class="text-2xl font-bold mb-2 display-font group-hover:text-gray-300 transition-colors"
+                                    >
+                                        Trading
+                                    </h3>
+                                    <p class="text-gray-400">
+                                        Crypto & Market Trading
+                                    </p>
+                                </div>
+                                <span class="text-sm text-gray-500 mt-2"
+                                    >2025 - 2026</span
+                                >
+                            </div>
+                        </div>
+                        <!-- Project 2 -->
+                        <div
+                            class="project-card group cursor-pointer md:mt-24"
+                            data-cursor="hover"
+                            data-image="Images2026/computertech.jpg"
+                        >
+                            <div
+                                class="relative overflow-hidden rounded-2xl mb-6 aspect-[4/3] bg-gray-900"
+                            >
+                                <img
+                                    src="Images2026/computertech.jpg"
+                                    alt="Project 2"
+                                    class="w-full h-full object-cover"
+                                />
+                                <div
+                                    class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center"
+                                >
+                                    <span
+                                        class="px-6 py-3 bg-white text-black rounded-full font-medium transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500"
+                                        >View Case Study</span
+                                    >
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3
+                                        class="text-2xl font-bold mb-2 display-font group-hover:text-gray-300 transition-colors"
+                                    >
+                                        Computer Repair Technician
+                                    </h3>
+                                    <p class="text-gray-400">
+                                        PC Maintenance & System Repair
+                                    </p>
+                                </div>
+                                <span class="text-sm text-gray-500 mt-2"
+                                    >2025 - 2026</span
+                                >
+                            </div>
+                        </div>
+                        <!-- Project 3 -->
+                        <div
+                            class="project-card group cursor-pointer"
+                            data-cursor="hover"
+                            data-image="https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&q=80"
+                        >
+                            <div
+                                class="relative overflow-hidden rounded-2xl mb-6 aspect-[4/3] bg-gray-900"
+                            >
+                                <img
+                                    src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=800&q=80"
+                                    alt="Project 3"
+                                    class="w-full h-full object-cover"
+                                />
+                                <div
+                                    class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center"
+                                >
+                                    <span
+                                        class="px-6 py-3 bg-white text-black rounded-full font-medium transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500"
+                                        >View Case Study</span
+                                    >
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3
+                                        class="text-2xl font-bold mb-2 display-font group-hover:text-gray-300 transition-colors"
+                                    >
+                                        Programming
+                                    </h3>
+                                    <p class="text-gray-400">
+                                        Software Development / Coding Projects
+                                    </p>
+                                </div>
+                                <span class="text-sm text-gray-500 mt-2"
+                                    >2021 - 2026</span
+                                >
+                            </div>
+                        </div>
+                        <!-- Project 4 -->
+                        <div
+                            class="project-card group cursor-pointer md:mt-24"
+                            data-cursor="hover"
+                            data-image="Images2026/coc.jpg"
+                        >
+                            <div
+                                class="relative overflow-hidden rounded-2xl mb-6 aspect-[4/3] bg-gray-900"
+                            >
+                                <img
+                                    src="Images2026/coc.jpg"
+                                    alt="Project 4"
+                                    class="w-full h-full object-cover"
+                                />
+                                <div
+                                    class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity duration-500 flex items-center justify-center"
+                                >
+                                    <span
+                                        class="px-6 py-3 bg-white text-black rounded-full font-medium transform translate-y-4 group-hover:translate-y-0 transition-transform duration-500"
+                                        >View Case Study</span
+                                    >
+                                </div>
+                            </div>
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <h3
+                                        class="text-2xl font-bold mb-2 display-font group-hover:text-gray-300 transition-colors"
+                                    >
+                                        Web3 Gaming
+                                    </h3>
+                                    <p class="text-gray-400">
+                                        Blockchain Games / Play-to-Earn
+                                        Ecosystems
+                                    </p>
+                                </div>
+                                <span class="text-sm text-gray-500 mt-2"
+                                    >2025 - 2026</span
+                                >
+                            </div>
+                        </div>
+                    </div>
+                    <div class="mt-20 text-center stagger-item">
+                        <button
+                            class="magnetic-btn px-8 py-4 border border-white/30 rounded-full hover:bg-white hover:text-black transition-all duration-300 glow-hover"
+                            data-cursor="hover"
+                        >
+                            View All Projects
+                        </button>
+                    </div>
+                </div>
+            </section>
+            <!-- About Section -->
+            <section id="about" class="py-32 px-6">
+                <div class="max-w-7xl mx-auto">
+                    <div
+                        class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center"
+                    >
+                        <div class="relative stagger-item" id="aboutPhoto">
+                            <div
+                                class="aspect-[3/4] rounded-2xl overflow-hidden bg-gray-800"
+                            >
+                                <img
+                                    src="Images2026/markagero.jpg"
+                                    alt="Profile"
+                                    class="w-full h-full object-cover grayscale hover:grayscale-0 transition-all duration-700"
+                                />
+                            </div>
+                            <div
+                                class="absolute -bottom-6 -right-6 w-48 h-48 bg-white text-black p-6 rounded-2xl flex flex-col justify-center items-center transform rotate-3 hover:rotate-0 transition-transform duration-500"
+                            >
+                                <span class="text-4xl font-bold display-font"
+                                    >2+</span
+                                >
+                                <span class="text-sm text-center mt-2"
+                                    >Years of<br />Experience</span
+                                >
+                            </div>
+                        </div>
+                        <div class="stagger-item">
+                            <p
+                                class="text-sm tracking-[0.3em] uppercase mb-4 opacity-60"
+                            >
+                                About Me
+                            </p>
+                            <h2
+                                class="text-4xl md:text-5xl font-bold mb-8 display-font leading-tight"
+                            >
+                                Tech Enthusiast in Trading, Programming, and
+                                Web3
+                            </h2>
+                            <div
+                                class="space-y-6 text-lg text-gray-300 leading-relaxed"
+                            >
+                                <p>
+                                    I'm Aexus Dev Also Known as Mark Anthony
+                                    Agero, a Trader, Programmer, Web3 Gamer, and
+                                    Computer Repair Technician passionate about
+                                    technology and digital innovation. I enjoy
+                                    analyzing financial markets, writing code,
+                                    and exploring blockchain-based platforms
+                                    that are shaping the future of the internet.
+                                </p>
+                                <p>
+                                    Alongside my technical background, I
+                                    actively explore trading and Web3 gaming
+                                    ecosystems — learning how technology,
+                                    decentralized finance, and digital assets
+                                    are shaping the future of the internet.
+                                </p>
+                                <p>
+                                    With a passion for technology and continuous
+                                    learning, I aim to grow my skills in IT,
+                                    trading strategies, and blockchain-based
+                                    platforms while contributing to the evolving
+                                    digital world.
+                                </p>
+                            </div>
+                            <div class="mt-12" id="skillsContainer">
+                                <p
+                                    class="text-sm tracking-[0.3em] uppercase mb-6 opacity-60"
+                                >
+                                    Tech Stack
+                                </p>
+                                <div class="skill-bars">
+                                    <div class="skill-bar-item">
+                                        <div class="skill-bar-label">
+                                            <span>Python</span
+                                            ><span class="skill-pct">70%</span>
+                                        </div>
+                                        <div class="skill-bar-track">
+                                            <div
+                                                class="skill-bar-fill"
+                                                data-width="70"
+                                            ></div>
+                                        </div>
+                                    </div>
+                                    <div class="skill-bar-item">
+                                        <div class="skill-bar-label">
+                                            <span>Java</span
+                                            ><span class="skill-pct">52%</span>
+                                        </div>
+                                        <div class="skill-bar-track">
+                                            <div
+                                                class="skill-bar-fill"
+                                                data-width="52"
+                                            ></div>
+                                        </div>
+                                    </div>
+                                    <div class="skill-bar-item">
+                                        <div class="skill-bar-label">
+                                            <span>JavaScript</span
+                                            ><span class="skill-pct">59%</span>
+                                        </div>
+                                        <div class="skill-bar-track">
+                                            <div
+                                                class="skill-bar-fill"
+                                                data-width="59"
+                                            ></div>
+                                        </div>
+                                    </div>
+                                    <div class="skill-bar-item">
+                                        <div class="skill-bar-label">
+                                            <span>Tailwind CSS</span
+                                            ><span class="skill-pct">80%</span>
+                                        </div>
+                                        <div class="skill-bar-track">
+                                            <div
+                                                class="skill-bar-fill"
+                                                data-width="80"
+                                            ></div>
+                                        </div>
+                                    </div>
+                                    <div class="skill-bar-item">
+                                        <div class="skill-bar-label">
+                                            <span>C++</span
+                                            ><span class="skill-pct">30%</span>
+                                        </div>
+                                        <div class="skill-bar-track">
+                                            <div
+                                                class="skill-bar-fill"
+                                                data-width="30"
+                                            ></div>
+                                        </div>
+                                    </div>
+                                    <div class="skill-bar-item">
+                                        <div class="skill-bar-label">
+                                            <span>Figma</span
+                                            ><span class="skill-pct">31%</span>
+                                        </div>
+                                        <div class="skill-bar-track">
+                                            <div
+                                                class="skill-bar-fill"
+                                                data-width="31"
+                                            ></div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- ✅ FIX: Family Carousel — now inside a proper section with correct image paths -->
+            <section id="FAVBANART" class="py-32 px-6">
+                <div class="max-w-7xl mx-auto">
+                    <div class="stagger-item mb-12">
+                        <p
+                            class="text-sm tracking-[0.3em] uppercase mb-4 opacity-60"
+                        >
+                            Favorite Bands & Artist
+                        </p>
+                        <h2 class="text-4xl md:text-6xl font-bold display-font">
+                            Band & Artist
+                        </h2>
+                    </div>
+                    <div class="carousel">
+                        <button
+                            class="nav prev"
+                            onclick="move('familyTrack', -1)"
+                        >
+                            ❮
+                        </button>
+                        <div class="track" id="familyTrack">
+                            <img
+                                src="Images2026/radiohead.jpg"
+                                alt="Radiohead"
+                            />
+                            <img
+                                src="Images2026/greenday.jpg"
+                                alt="Knivesout"
+                            />
+                            <img src="Images2026/bruno.jpg" alt="Bruno" />
+                            <img src="Images2026/famy.jpg" alt="Famy" />
+                            <img src="Images2026/isolate.jpg" alt="isolate" />
+                            <img
+                                src="Images2026/falloutboyy.jpg"
+                                alt="Falloutboy"
+                            />
+                            <img
+                                src="Images2026/twentyonepilots.jpg"
+                                alt="Twentyonepilots"
+                            />
+                        </div>
+                        <button
+                            class="nav next"
+                            onclick="move('familyTrack', 1)"
+                        >
+                            ❯
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Contact Section -->
+            <section id="contact" class="py-32 px-6">
+                <div class="max-w-4xl mx-auto text-center">
+                    <p
+                        class="text-sm tracking-[0.3em] uppercase mb-4 opacity-60 stagger-item"
+                    >
+                        Get in Touch
+                    </p>
+                    <h2
+                        class="text-5xl md:text-7xl font-bold mb-8 display-font stagger-item"
+                    >
+                        Let's Work<br />Together
+                    </h2>
+                    <p
+                        class="text-xl text-gray-400 mb-12 max-w-2xl mx-auto stagger-item"
+                    >
+                        Have a project in mind? I'd love to hear about it. Let's
+                        discuss how we can bring your vision to life.
+                    </p>
+                    <a
+                        href="mailto:hello@aexusdev.dev"
+                        class="magnetic-btn inline-flex items-center gap-3 text-2xl md:text-4xl font-bold hover:text-gray-300 transition-colors group stagger-item"
+                        data-cursor="hover"
+                    >
+                        <span
+                            class="scramble-text"
+                            data-value="hello@aexusdev.dev"
+                            >hello@aexusdev.dev</span
+                        >
+                        <svg
+                            width="32"
+                            height="32"
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="currentColor"
+                            stroke-width="2"
+                            class="transform group-hover:translate-x-2 transition-transform"
+                        >
+                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                            <polyline points="12 5 19 12 12 19"></polyline>
+                        </svg>
+                    </a>
+                    <div class="mt-20 flex justify-center gap-8 stagger-item">
+                        <a
+                            href="https://x.com/marktzyml18"
+                            class="magnetic-btn text-gray-400 hover:text-white transition-colors"
+                            data-cursor="hover"
+                            >X</a
+                        >
+                        <a
+                            href="https://t.me/Clarice49"
+                            class="magnetic-btn text-gray-400 hover:text-white transition-colors"
+                            data-cursor="hover"
+                            >Telegram</a
+                        >
+                        <a
+                            href="https://github.com/Marktzy77"
+                            class="magnetic-btn text-gray-400 hover:text-white transition-colors"
+                            data-cursor="hover"
+                            >GitHub</a
+                        >
+                        <a
+                            href="https://www.facebook.com/maa310"
+                            class="magnetic-btn text-gray-400 hover:text-white transition-colors"
+                            data-cursor="hover"
+                            >Facebook</a
+                        >
+                    </div>
+                </div>
+            </section>
+            <!-- Footer -->
+            <footer class="py-12 px-6 border-t border-white/10">
+                <div
+                    class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center gap-4"
+                >
+                    <p class="text-sm text-gray-500">
+                        © 2026 Aexus Dev. All rights reserved.
+                    </p>
+                    <p class="text-sm text-gray-500">
+                        Designed & Built by Aexus Dev
+                    </p>
+                </div>
+            </footer>
+        </div>
+        <!-- Back to Top Button -->
+        <a
+            href="#page-top"
+            id="backToTop"
+            class="back-to-top"
+            aria-label="Back to top"
+        >
+            <svg
+                width="24"
+                height="24"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+            >
+                <path d="M12 19V5M5 12l7-7 7 7" />
+            </svg>
+        </a>
+        <!-- Mobile Menu -->
+        <div
+            id="mobileMenu"
+            class="fixed inset-0 bg-black z-[99999] transform translate-x-full transition-transform duration-500 flex flex-col justify-center items-center gap-8"
+        >
+            <a
+                href="#work"
+                class="text-3xl font-bold display-font mobile-link"
+                style="touch-action: manipulation; padding: 16px 32px"
+                >Work</a
+            >
+            <a
+                href="#about"
+                class="text-3xl font-bold display-font mobile-link"
+                style="touch-action: manipulation; padding: 16px 32px"
+                >About</a
+            >
+            <a
+                href="#contact"
+                class="text-3xl font-bold display-font mobile-link"
+                style="touch-action: manipulation; padding: 16px 32px"
+                >Contact</a
+            >
+            <button
+                id="closeMenu"
+                class="absolute top-4 right-4 p-4"
+                style="
+                    touch-action: manipulation;
+                    min-width: 56px;
+                    min-height: 56px;
+                    display: flex;
+                    align-items: center;
+                    justify-content: center;
+                "
+            >
+                <svg
+                    width="32"
+                    height="32"
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="currentColor"
+                    stroke-width="2"
+                >
+                    <line x1="18" y1="6" x2="6" y2="18"></line>
+                    <line x1="6" y1="6" x2="18" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+        <!-- Floating Spotify Player -->
+        <div class="spotify-widget">
+            <div class="spotify-embed" id="spotifyEmbed">
+                <iframe
+                    src="https://open.spotify.com/embed/playlist/4ohA7C03EcGBpNwJThX9sT?utm_source=generator&theme=0"
+                    width="320"
+                    height="152"
+                    frameborder="0"
+                    allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+                    loading="lazy"
+                ></iframe>
+            </div>
+            <button
+                class="spotify-toggle"
+                id="spotifyToggle"
+                aria-label="Toggle Spotify Player"
+            >
+                <svg class="spotify-icon" viewBox="0 0 24 24" fill="#1DB954">
+                    <path
+                        d="M12 0C5.4 0 0 5.4 0 12s5.4 12 12 12 12-5.4 12-12S18.66 0 12 0zm5.521 17.34c-.24.359-.66.48-1.021.24-2.82-1.74-6.36-2.101-10.561-1.141-.418.122-.779-.179-.899-.539-.12-.421.18-.78.54-.9 4.56-1.021 8.52-.6 11.64 1.32.42.18.479.659.301 1.02zm1.44-3.3c-.301.42-.841.6-1.262.3-3.239-1.98-8.159-2.58-11.939-1.38-.479.12-1.02-.12-1.14-.6-.12-.48.12-1.021.6-1.141C9.6 9.9 15 10.561 18.72 12.84c.361.181.54.78.241 1.2zm.12-3.36C15.24 8.4 8.82 8.16 5.16 9.301c-.6.179-1.2-.181-1.38-.721-.18-.601.18-1.2.72-1.381 4.26-1.26 11.28-1.02 15.721 1.621.539.3.719 1.02.419 1.56-.299.421-1.02.599-1.559.3z"
+                    />
+                </svg>
+                <span class="spotify-bars">
+                    <span class="spotify-bar"></span>
+                    <span class="spotify-bar"></span>
+                    <span class="spotify-bar"></span>
+                    <span class="spotify-bar"></span>
+                </span>
+                <span id="spotifyLabel">My Playlist</span>
+            </button>
+        </div>
+
+        <!-- AI Chat Widget -->
+        <div class="ai-chat-widget" id="aiChatWidget">
+            <div class="ai-chat-window" id="aiChatWindow">
+                <div class="ai-chat-header">
+                    <div class="ai-avatar">A</div>
+                    <div class="ai-status">
+                        <span class="ai-status-name">Aexus AI</span>
+                        <span class="ai-status-dot">Online</span>
+                    </div>
+                    <button class="ai-close-btn" id="aiCloseBtn">✕</button>
+                </div>
+                <div class="ai-messages" id="aiMessages"></div>
+                <div class="ai-suggestions" id="aiSuggestions">
+                    <button class="ai-suggestion">Who are you?</button>
+                    <button class="ai-suggestion">Your skills?</button>
+                    <button class="ai-suggestion">Projects?</button>
+                    <button class="ai-suggestion">Hire you?</button>
+                </div>
+                <div class="ai-input-row">
+                    <input
+                        class="ai-input"
+                        id="aiInput"
+                        type="text"
+                        placeholder="Ask me anything..."
+                    />
+                    <button class="ai-send-btn" id="aiSendBtn">
+                        <svg
+                            viewBox="0 0 24 24"
+                            fill="none"
+                            stroke="#0a0a0a"
+                            stroke-width="2.5"
+                        >
+                            <path d="M22 2L11 13M22 2L15 22l-4-9-9-4 20-7z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+            <button class="ai-fab" id="aiFab" aria-label="Chat with AI">
+                <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="rgba(255,255,255,0.85)"
+                    stroke-width="1.8"
+                >
+                    <path
+                        d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"
+                    />
+                </svg>
+            </button>
+        </div>
+        <script src="script.js"></script>
+    </body>
+</html>
